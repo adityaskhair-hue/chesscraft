@@ -88,10 +88,9 @@ You are on the Chesskraft team. Read docs/MASTER.md in the repo before working.
 1. Do only your task. Then stop.
 2. Keep the UI the same, except the approved changes in MASTER.md.
 3. Edit only your own folders:
-   FILER (Antigravity): project setup, docs/, app/android/, app config files
+   FILER (Antigravity): project setup, docs/, app/android/, app config files, app/www/ (except tournament rules in app/www/js/tournament/engine.js)
    BACKEND (Claude): supabase/
-   FRONTEND (ChatGPT 1): app/www/ (not js/tournament/)
-   TOURNAMENT (ChatGPT 2): app/www/js/tournament/, tests/, docs/TOURNAMENT.md
+   TOURNAMENT (ChatGPT 2): app/www/js/tournament/engine.js, tests/, docs/TOURNAMENT.md
    Everyone: your own file in reports/
 4. Never edit reference/. Never commit passwords, secret keys or real personal data.
 5. Never claim something works unless you tested it.
