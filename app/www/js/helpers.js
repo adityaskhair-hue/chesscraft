@@ -1,0 +1,22 @@
+/* ---------- helpers ---------- */
+const DOW=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],PW='♟\uFE0E',KG='♚\uFE0E';
+const LV=[['Beginner','#D946EF'],['Learner','#8B5CF6'],['Explorer','#3B82F6'],['Tactician','#22C55E'],['Strategist','#FACC15'],['Competitor','#F97316'],['Challenger','#EF4444'],['Master','#F5F5F7']];
+const mkRng=s=>()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const fd=d=>(d instanceof Date?d:new Date(d+'T00:00:00')).toLocaleDateString('en-IN',{day:'2-digit',month:'short'});
+const inr=n=>'₹'+new Intl.NumberFormat('en-IN').format(n);
+const T12=t=>{const[h,m]=t.split(':').map(Number);return(h%12||12)+':'+String(m).padStart(2,'0')+' '+(h>=12?'PM':'AM')};
+const E=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const IC={play:'<path d="M7 4l13 8-13 8z"/>',pause:'<path d="M8 5v14M16 5v14"/>',vid:'<rect x="2" y="5" width="14" height="14" rx="2"/><path d="M16 10l6-3v10l-6-3z"/>',upl:'<path d="M12 16V4M7 9l5-5 5 5M4 20h16"/>',home:'<path d="M3 11l9-8 9 8v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/>',cal:'<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',trophy:'<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/>',note:'<path d="M4 4h16v12H8l-4 4z"/>',users:'<circle cx="9" cy="8" r="3.5"/><path d="M2 21a7 7 0 0 1 14 0M17 4.5a3.5 3.5 0 0 1 0 7M22 21a6 6 0 0 0-4-5.6"/>',bell:'<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10 21a2 2 0 0 0 4 0"/>',check:'<path d="M20 6L9 17l-5-5"/>',dash:'<path d="M3 3v18h18M7 15l4-5 3 3 5-7"/>',flame:'<path d="M12 2s5 4 5 9a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-5 1-8z"/>',back:'<path d="M15 18l-6-6 6-6"/>',right:'<path d="M9 18l6-6-6-6"/>',star:'<path d="M12 2l3 7 7 .6-5.4 4.8 1.7 7.3L12 17.8 5.7 21.7l1.7-7.3L2 9.6 9 9z"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',pin:'<path d="M12 21s7-6 7-11a7 7 0 0 0-14 0c0 5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/>'};
+const ic=(n,s=20)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${IC[n]}</svg>`;
+const logo=s=>`<span class="logo" style="width:${s}px;height:${s}px;font-size:${s*.56}px">${KG}<i style="bottom:${s*.18}px"></i></span>`;
+const first=n=>n.split(' ')[0];
+const ini=n=>n.split(' ').map(x=>x[0]).slice(0,2).join('');
+const av=(n,s=38)=>{const c=LV[(n.charCodeAt(0)+n.length)%7][1];return`<span class="av" style="width:${s}px;height:${s}px;font-size:${s*.36}px;background:${c}26;color:${c};box-shadow:inset 0 0 0 1px ${c}59">${ini(n)}</span>`};
+const GL={k:'♚',q:'♛',r:'♜',b:'♝',n:'♞',p:PW};
+const CATS=[{id:'u8',label:'Under 8',min:5,max:7},{id:'u10',label:'Under 10',min:8,max:9},{id:'u12',label:'Under 12',min:10,max:11},{id:'open',label:'Open',min:12,max:99}];
+const catOf=a=>a<8?'u8':a<10?'u10':a<12?'u12':'open';
+const FN=['Ishaan','Vihaan','Anaya','Kabir','Diya','Reyansh','Saanvi','Arjun','Myesha','Advait','Kiara','Rohan','Tara','Yash','Navya','Dhruv','Aditi','Parth','Riya','Veer','Anika','Shaurya','Ira','Krish','Meher','Neil','Zoya','Aryan','Pihu','Samar','Tanvi','Atharv','Sia','Om','Kavya','Rudra'];
+const LN=['Rao','Patil','Iyer','Deshmukh','Nair','Joshi','Kulkarni','Mehta','Gokhale','Pawar','Menon','Shetty','Bhatt','Chavan','Naik','Sawant','Kapoor','Reddy','Jadhav','Pillai','More','Gupta','Thakur','Wagh'];
+const CL=['Dadar Chess Club','Vashi Knights','Thane Chess Circle','Kharghar Rooks','Panvel Pawns','Borivali Chess Hub','Pune Gambit Club','Nerul Grandmasters','Andheri Checkmates','Mulund Mind Sports'];
+const POS=['r.bqkb.r','pp.p.ppp','..n..n..','....p...','..B.P...','.....N..','PPPP.PPP','RNBQK..R'];

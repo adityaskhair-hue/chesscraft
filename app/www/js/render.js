@@ -1,0 +1,14 @@
+/* ---------- render ---------- */
+function render(){const root=document.getElementById('app'),sc=document.querySelector('.scr'),top=sc?sc.scrollTop:0,keep=S._keep;let h;
+const rb=S.role?`<div class="rb"><button class="${S.role==='parent'?'on':''}" data-a="role" data-r="parent">Parent</button><button class="${S.role==='coach'?'on':''}" data-a="role" data-r="coach">Coach</button><button class="${S.role==='admin'?'on':''}" data-a="role" data-r="admin">Admin</button><button class="rs" data-a="reset">Reset</button></div>`:'';
+if(!S.role)h=`<div class="stage"><div class="phone">${vLogin()}</div></div>`;
+else if(S.role==='admin')h=`<div class="stage">${rb}${vAdmin()}</div>`;
+else{const v=S.view;let c='';if(S.role==='parent')c=v==='p-home'?pHome():v==='p-att'?pAtt():v==='p-leave'?pLeave():v==='p-notif'?pNotif():v==='p-coach'?pCoach():v==='p-vid'?vPage():(S.tid?tDetail(curT()):tList());else c=v==='c-home'?cHome():v==='c-att'?cAtt():v==='c-notes'?cNotes():v==='c-vid'?vPage():(S.tid?tDetail(curT()):tList());
+h=`<div class="stage">${rb}<div class="phone">${S.push&&S.role==='parent'?`<div class="push" data-a="pushgo"><span class="logo" style="width:34px;height:34px;font-size:19px">${KG}<i></i></span><div class="f1"><div class="row sp"><b class="xs mu">Chesskraft</b><span class="mu xs">now</span></div><b class="sm">${E(S.push.title)}</b><div class="xs" style="color:#1D2A22;margin-top:2px">${E(S.push.body)}</div></div></div>`:''}${c}${tabbarFor()}${sheet()}${S.toast?`<div class="toast">${S.toast}</div>`:''}</div></div>`}
+root.innerHTML=h;const n=document.querySelector('.scr');if(n&&!S._top0)n.scrollTop=top;S._top0=false;if(S.pin){const e=document.getElementById('tb'+S.pin);S.pin=null;if(e)e.scrollIntoView({behavior:'smooth',block:'center'})}}
+function tabbarFor(){const v=S.view;if(S.role==='parent')return tabbar(PTABS);if(S.role==='coach'&&v!=='c-att')return tabbar(CTABS);return''}
+function toast(m){S.toast=m;render();clearTimeout(toast.t);toast.t=setTimeout(()=>{S.toast=null;render()},2400)}
+function setRole(r){S.role=r;S.user=r;S.view=r==='parent'?'p-home':r==='coach'?'c-home':'a-dash';S.tid=null;S.sheet=null;S._top0=true;S.demo=false;if(r==='parent')checkPush();render()}
+function checkPush(){const u=S.notifs.filter(n=>n.pid===S.pid&&!n.pushed).sort((a,b)=>b.ts-a.ts);if(u.length){S.push=u[0];u.forEach(n=>n.pushed=true);clearTimeout(checkPush.t);checkPush.t=setTimeout(()=>{S.push=null;if(S.sheet&&S.sheet.t==='vid')document.querySelector('.push')?.remove();else render()},5500)}}
+function addNotif(sid,type,title,body){const st=stu(sid);S.notifs.unshift({id:'n'+Math.random().toString(36).slice(2),pid:st.parent,sid,type,title,body,ts:new Date(),read:false,pushed:false})}
+function finishRound(t){const i=(t.cur||1)-1,r=t.rd[i];if(!r)return;r.boards=sim(t,r.boards,Math.random);r.status='done';if(t.cur>=t.rounds)t.status='completed'}
