@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Chesskraft</string>
+    <string name="title_activity_main">Chesskraft</string>
+    <string name="package_name">com.chesskraft.academy</string>
+    <string name="custom_url_scheme">com.chesskraft.academy</string>
+</resources>
