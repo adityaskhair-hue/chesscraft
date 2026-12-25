@@ -66,4 +66,5 @@ document.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!
 document.addEventListener('input',e=>{const el=e.target,f=el.dataset&&IN[el.dataset.in];if(f)f(el)});
 document.addEventListener('mousemove',e=>{const c=e.target.closest&&e.target.closest('.cc');if(!c)return;const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.firstElementChild.style.transform=`rotateX(${-y*14}deg) rotateY(${x*18}deg)`});
 document.addEventListener('mouseout',e=>{const c=e.target.closest&&e.target.closest('.cc');if(c&&!c.contains(e.relatedTarget))c.firstElementChild.style.transform=''});
+S=init();
 render();

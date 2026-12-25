@@ -9,7 +9,7 @@ const notifs=[{id:'n1',pid:'p1',sid:'s1',type:'attendance',title:'Attendance upd
 const leave=[{id:'l0',sid:'s2',pid:'p1',date:iso(new Date(today.getTime()-11*864e5)),reason:'Family event',note:'Myra had a family function.',ts:ago(17000),seen:true}];
 const tours=buildTours(students,today,rnd);
 return{today,students,batches,coaches,att,notifs,leave,tours,regs:[],vids:seedVids(),vt:'all',vw:{v1:1,v4:.4},up:null,vp:false,land:true,su:null,pid:'p1',pn:'Sneha Sharma',demos:[],promos:seedPromos(),pf:{kind:'coaching',title:'',body:'',cta:''},role:null,view:'login',user:null,tid:null,tab:'overview',hr:null,hf:'all',sheet:null,toast:null,push:null,child:'s1',marks:{},off:{},msgs:{},late:false,cf:'all',month:new Date(today.getFullYear(),today.getMonth(),1),sel:null,nf:'all',tf:'all',lr:null,pin:null,demo:false,playing:false,flash:null,rdate:iso(today),rreason:'Sick',note:'',sent:false,batch:'b2',base:184000,trend:[91,94,89,93,95,90,92,96,91,93,94,92,95]}}
-let S=init();
+let S;
 
 /* ---------- selectors ---------- */
 const stu=id=>S.students.find(s=>s.id===id),bat=id=>S.batches.find(b=>b.id===id),coach=id=>S.coaches.find(c=>c.id===id),tour=id=>S.tours.find(t=>t.id===id);
