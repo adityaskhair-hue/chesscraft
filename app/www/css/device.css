@@ -1,0 +1,10 @@
+/* Real device layout: full screen, no phone mock-up frame. Load this last. */
+:root{padding:0}
+html,body{height:100%}
+body{padding:0;min-height:0}
+.stage{gap:0;align-items:stretch;min-height:100dvh}
+.stage:has(>.phone){height:100dvh;min-height:0}
+.stage>.phone{width:100%;max-width:none;height:auto;max-height:none;flex:1;min-height:0;border-radius:0;box-shadow:none}
+/* role switcher stays until real login is added */
+.stage>.rb{align-self:center;flex:none;position:static;margin:6px 0}
+.stage>.adm{box-sizing:border-box;width:100%;padding-inline:8px;padding-bottom:8px}
